@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Display & Dialog Practice</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; line-height: 1.6; }
+    button { display: block; margin: 10px 0; padding: 10px 15px; cursor: pointer; }
+    #output-box { padding: 15px; background: #f4f4f4; border-left: 4px solid #333; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Display & Dialog Practice</h2>
+  <p>Click each button below to see how the method works:</p>
+
+  <!-- 1. innerHTML & textContent -->
+  <button onclick="useInnerHTML()">1. Test innerHTML (Renders HTML tags)</button>
+  <button onclick="useTextContent()">2. Test textContent (Plain text only)</button>
+
+  <!-- 2. Console -->
+  <button onclick="useConsole()">3. Test console.log() (Press F12 to view)</button>
+
+  <!-- 3. Dialog Popups -->
+  <button onclick="useAlert()">4. Test alert() (Message box)</button>
+  <button onclick="useConfirm()">5. Test confirm() (Yes / No box)</button>
+  <button onclick="usePrompt()">6. Test prompt() (Text input box)</button>
+
+  <!-- 4. document.write() -->
+  <button onclick="useDocumentWrite()">7. Test document.write() (Overwrites page!)</button>
+
+  <!-- Output area for DOM updates -->
+  <div id="output-box">Output will appear here...</div>
+
+  <script>
+    const outputBox = document.getElementById("output-box");
+
+    // 1A. innerHTML: Parses and renders HTML tags
+    function useInnerHTML() {
+      outputBox.innerHTML = "<strong>Success!</strong> This text is bold using <code>innerHTML</code>.";
+    }
+
+    // 1B. textContent: Treats everything as literal text (safer against XSS)
+    function useTextContent() {
+      outputBox.textContent = "<strong>Notice:</strong> Tags are shown as plain text with textContent.";
+    }
+
+    // 2. console.log(): Prints to browser Developer Tools (F12 -> Console)
+    function useConsole() {
+      const student = { name: "Alex", topic: "JavaScript", score: 95 };
+      console.log("Standard log message:", student);
+      console.warn("This is a warning message.");
+      console.error("This is an error message.");
+      console.table(student);
+      outputBox.textContent = "Check your browser Console (Press F12 or Ctrl+Shift+J) to see the output!";
+    }
+
+    // 3A. alert(): Displays a simple popup message
+    function useAlert() {
+      alert("Hello! This is an alert box.");
+    }
+
+    // 3B. confirm(): Returns true (OK) or false (Cancel)
+    function useConfirm() {
+      const userChoice = confirm("Do you want to proceed with this action?");
+      if (userChoice) {
+        outputBox.textContent = "You clicked OK (returned: true).";
+      } else {
+        outputBox.textContent = "You clicked Cancel (returned: false).";
+      }
+    }
+
+    // 3C. prompt(): Returns entered string or null if canceled
+    function usePrompt() {
+      const userName = prompt("Enter your name:", "Guest");
+      if (userName !== null && userName.trim() !== "") {
+        outputBox.textContent = "Welcome, " + userName + "! (Returned a string)";
+      } else {
+        outputBox.textContent = "Prompt was canceled or left blank (returned: null or empty).";
+      }
+    }
+
+    // 4. document.write(): Overwrites the entire HTML page if called after page load
+    function useDocumentWrite() {
+      document.write("<h2>Page Overwritten!</h2><p>Refresh the browser (F5) to go back.</p>");
+    }
+  </script>
+
+</body>
+</html>

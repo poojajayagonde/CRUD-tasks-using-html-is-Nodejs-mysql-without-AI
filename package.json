@@ -1,0 +1,30 @@
+{
+  "name": "crud-tasks-using-html-is-nodejs-mysql-without-ai",
+  "version": "1.0.0",
+  "description": "A single-page user registration and CRUD app built with HTML, JavaScript, Node.js, Express, and MySQL.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/poojajayagonde/CRUD-tasks-using-html-is-Nodejs-mysql-without-AI.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/poojajayagonde/CRUD-tasks-using-html-is-Nodejs-mysql-without-AI/issues"
+  },
+  "homepage": "https://github.com/poojajayagonde/CRUD-tasks-using-html-is-Nodejs-mysql-without-AI#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mysql2": "^3.27.0"
+  }
+}
